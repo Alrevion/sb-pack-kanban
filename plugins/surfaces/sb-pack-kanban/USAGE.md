@@ -1,19 +1,19 @@
 # sb-pack-kanban
 
-Содержит Markdown-доски для сделок `deal` и обязательств `commitment`: статусы сделок, открытые, ближайшие и просроченные задачи.
+Markdown boards for `deal` and `commitment` atoms: deal statuses, open tasks, tasks due soon, and overdue tasks.
 
-## Правила
+## Rules
 
-- Deal-колонки: `open`, `won`, `lost`, `paused`.
-- Commitment-колонки: open, due soon, overdue.
-- Каждая карточка должна ссылаться на исходный атом.
-- Доска не синхронизируется с атомами автоматически.
+- Deal columns: `open`, `won`, `lost`, `paused`.
+- Commitment columns: open, due soon, overdue.
+- Every card should link back to its source atom.
+- The board does not synchronize with atoms automatically.
 
-## Файлы
+## Files
 
-- `plugins/surfaces/sb-pack-kanban/` — манифест и правила;
-- `surfaces/sb-pack-kanban/board.md` — общая доска;
-- `surfaces/sb-pack-kanban/deals.md` — сделки по статусам;
-- `surfaces/sb-pack-kanban/commitments.md` — обязательства по срокам.
+- `plugins/surfaces/sb-pack-kanban/` — plugin manifest and rules;
+- `surfaces/sb-pack-kanban/board.md` — general board;
+- `surfaces/sb-pack-kanban/deals.md` — deals by status;
+- `surfaces/sb-pack-kanban/commitments.md` — commitments by due date.
 
-Пак декларативный: без исполняемого кода. Шаблоны и правила используются пользователем или агентом; автоматических записей в `memory/` нет.
+This is a declarative pack with no executable code. Users or agents apply the templates and rules; there are no automatic writes to `memory/`.

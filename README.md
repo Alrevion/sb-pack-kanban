@@ -1,19 +1,19 @@
 # sb-pack-kanban
 
-Содержит Markdown-доски для сделок `deal` и обязательств `commitment`: статусы сделок, открытые, ближайшие и просроченные задачи.
+Markdown boards for `deal` and `commitment` atoms: deal statuses, open tasks, tasks due soon, and overdue tasks.
 
-Это текстовые представления, а не автоматически синхронизируемый CRM. Перемещение карточки на доске не меняет статус исходного атома.
+These are text views, not an automatically synchronized CRM. Moving a card on the board does not change the source atom status.
 
-## Что установится
+## What gets installed
 
-- `plugins/surfaces/sb-pack-kanban/` — манифест и правила;
-- `surfaces/sb-pack-kanban/board.md` — общая доска;
-- `surfaces/sb-pack-kanban/deals.md` — сделки по статусам;
-- `surfaces/sb-pack-kanban/commitments.md` — обязательства по срокам.
+- `plugins/surfaces/sb-pack-kanban/` — plugin manifest and rules;
+- `surfaces/sb-pack-kanban/board.md` — general board;
+- `surfaces/sb-pack-kanban/deals.md` — deals by status;
+- `surfaces/sb-pack-kanban/commitments.md` — commitments by due date.
 
-## Установка
+## Installation
 
-Из официального реестра SBP:
+From the official SBP registry:
 
 ```bash
 sb install alrevion/sb-pack-kanban /path/to/vault
@@ -21,31 +21,31 @@ sb check /path/to/vault
 sb doctor /path/to/vault
 ```
 
-Можно установить локальный каталог вместо реестра:
+You can also install a local directory instead of the registry:
 
 ```bash
 sb install /path/to/sb-pack-kanban /path/to/vault
 ```
 
-Release-архив также поддерживается через `sb install <url-to-tar.gz> /path/to/vault --sha256 <hash>`.
+A release archive is also supported through `sb install <url-to-tar.gz> /path/to/vault --sha256 <hash>`.
 
-## Как пользоваться
+## Usage
 
-1. Откройте `deals.md` для доски `open`, `won`, `lost`, `paused` или `commitments.md` для задач.
-2. Попросите агента сгруппировать атомы по статусам и добавить ссылки на источники.
-3. Если нужно изменить статус сделки, обновите исходный `deal`-атом отдельно.
+1. Open `deals.md` for the `open`, `won`, `lost`, and `paused` board, or `commitments.md` for tasks.
+2. Ask an agent to group atoms by status and include source links.
+3. To change a deal status, update the source `deal` atom separately.
 
-Подробные правила и поля шаблонов: `plugins/**/USAGE.md`.
+Detailed rules and template fields: `plugins/**/USAGE.md`.
 
-## Важно
+## Important
 
-- Deal-колонки: `open`, `won`, `lost`, `paused`.
-- Commitment-колонки: open, due soon, overdue.
-- Каждая карточка должна ссылаться на исходный атом.
-- Доска не синхронизируется с атомами автоматически.
+- Deal columns: `open`, `won`, `lost`, `paused`.
+- Commitment columns: open, due soon, overdue.
+- Every card should link back to its source atom.
+- The board does not synchronize with atoms automatically.
 
-## Лицензия
+## License
 
 PolyForm Noncommercial License 1.0.0. Required Notice: Copyright (c) 2026 Alrevion
-(https://alrevion.com). Коммерческая лицензия: `COMMERCIAL-LICENSE.md`
+(https://alrevion.com). Commercial licensing: see `COMMERCIAL-LICENSE.md`
 (`team@alrevion.com`).
